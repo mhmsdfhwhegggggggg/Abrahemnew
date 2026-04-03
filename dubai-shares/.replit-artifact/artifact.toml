@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Dubai Shares"
+version = "1.0.0"
+id = "artifacts/dubai-shares"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24489
+
+[services.development]
+run = "pnpm --filter @workspace/dubai-shares run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/dubai-shares", "run", "build" ]
+publicDir = "artifacts/dubai-shares/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24489"
+BASE_PATH = "/"
